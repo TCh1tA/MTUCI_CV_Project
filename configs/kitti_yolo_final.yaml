@@ -1,0 +1,7 @@
+path: data/yolo_dataset
+train: images/train
+val: images/val
+test: images/val
+
+nc: 6
+names: ['Car', 'Pedestrian', 'Cyclist', 'Van', 'Truck', 'Tram']

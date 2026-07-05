@@ -1,0 +1,66 @@
+project:
+  name: "KITTI_Object_Detection"
+  seed: 42
+  device: "auto"
+
+dataset:
+  name: "kitti"
+  root_dir: "data/raw/kitti"
+  img_size: 416
+  num_classes: 8
+  batch_size: 16
+  num_workers: 0
+  max_objects: 50
+  splits:
+    train: 0.8
+    val: 0.2
+
+augmentation:
+  train:
+    horizontal_flip: true
+    rotate_limit: 10
+    brightness_limit: 0.15
+    contrast_limit: 0.15
+    noise_var: 15
+  val:
+    only_resize: true
+
+training:
+  epochs: 50
+  learning_rate: 0.001
+  weight_decay: 0.0005
+  optimizer: "adam"
+  scheduler: "cosine"
+  early_stopping: true
+  patience: 10
+  save_checkpoint: true
+  checkpoint_interval: 5
+  log_interval: 10
+
+models:
+  yolo:
+    version: "yolov8n"
+    pretrained: true
+    conf_threshold: 0.25
+    iou_threshold: 0.45
+  faster_rcnn:
+    backbone: "resnet50"
+    pretrained: true
+  ssd:
+    backbone: "vgg16"
+    pretrained: true
+  efficientdet:
+    version: "d0"
+    pretrained: true
+  detr:
+    backbone: "resnet50"
+    pretrained: true
+
+metrics:
+  - "accuracy"
+  - "precision"
+  - "recall"
+  - "f1"
+  - "map@0.5"
+  - "map@0.5:0.95"
+  - "inference_time"

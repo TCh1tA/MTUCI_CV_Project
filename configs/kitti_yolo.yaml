@@ -1,0 +1,8 @@
+path: C:\Users\Trey\PycharmProjects\MTUCI_CV_Project\data\raw\kitti
+train: training/image_2
+val: training/image_2
+test: training/image_2
+
+nc: 6
+
+names: ['Car', 'Pedestrian', 'Cyclist', 'Van', 'Truck', 'Tram']
